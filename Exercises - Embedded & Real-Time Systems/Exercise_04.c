@@ -1,0 +1,62 @@
+#include <mega16.h>
+#include <delay.h>
+
+#define BTN_DIR PINB.0
+
+unsigned char disp[10] = {
+    0xC0, // 0
+    0xF9, // 1
+    0xA4, // 2
+    0xB0, // 3
+    0x99, // 4
+    0x92, // 5
+    0x82, // 6
+    0xF8, // 7
+    0x80, // 8
+    0x90  // 9
+};
+
+void main(void)
+{
+    unsigned char i = 0;
+    bit dir = 1;           // 1 = UP , 0 = DOWN
+    unsigned int t;
+
+    DDRA = 0xFF;           // ÅÊ—  A Œ—ÊÃÌ
+    PORTA = disp[i];
+
+    DDRB = 0x00;           // ÅÊ—  B Ê—ÊœÌ
+    PORTB = 0xFF;          // ›⁄«·ù”«“Ì Pull-up œ«Œ·Ì
+
+    while (1)
+    {
+        // ÕœÊœ ??? „Ì·ÌùÀ«‰ÌÂ  «ŒÌ— + »——”Ì ò·Ìœ
+        for (t = 0; t < 50; t++)
+        {
+            if (BTN_DIR == 0)          // ò·Ìœ ›‘—œÂ ‘œ
+            {
+                delay_ms(20);          // ÷œ ‰ÊÌ“
+                if (BTN_DIR == 0)
+                {
+                    dir = !dir;        //  €ÌÌ— ÃÂ 
+                    while (BTN_DIR == 0);  // ’»—  « —Â« ‘œ‰ ò·Ìœ
+                }
+            }
+            delay_ms(10);
+        }
+
+        // ‘„«—‘ ç—Œ‘Ì
+        if (dir == 1)                  // »«·«ù‘„«—
+        {
+            if (i == 9) i = 0;
+            else i++;
+        }
+        else                           // Å«ÌÌ‰ù‘„«—
+        {
+            if (i == 0) i = 9;
+            else i--;
+        }
+
+        PORTA = disp[i];
+    }
+}
