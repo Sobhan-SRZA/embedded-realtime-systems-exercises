@@ -90,8 +90,6 @@ A microprocessor with **31 address lines** (`A0` – `A30`) and an **8-bit data 
 ### Simulation / Final Result
 ![Demo](docs/demo.png)
 
-> Place your screenshots inside the `docs/` folder with the names `schematic.png` and `demo.png`.
-
 ---
 
 ## 🚀 How to Open the Project
