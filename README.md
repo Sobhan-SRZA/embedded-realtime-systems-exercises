@@ -1,11 +1,11 @@
 # Embedded & Real-Time Systems Exercises
 
 A comprehensive collection of practical exercises for the **Embedded & Real-Time Systems** course.  
-This repository contains 14 hands-on projects covering microcontroller programming, real-time concepts, peripheral interfacing, interrupts, timers/PWM, and simulation using Proteus.
+This repository contains **14 hands-on projects** covering microcontroller programming, real-time concepts, peripheral interfacing, interrupts, timers/PWM, and simulation using Proteus.
 
-**Student:** Sobhan Rasoulzadeh Asl (Sobhan-SRZA)  
+**Student:** Sobhan Rasoulzadeh Asl ([Sobhan-SRZA](https://github.com/Sobhan-SRZA))  
 **Course:** Embedded & Real-Time Systems  
-**Instructor:** Babak Ghalaminia  
+**Instructor:** Babak Gholaminia  
 
 ---
 
@@ -14,7 +14,7 @@ This repository contains 14 hands-on projects covering microcontroller programmi
 - [Overview](#overview)
 - [Project Structure](#project-structure)
 - [Tools & Prerequisites](#tools--prerequisites)
-- [Exercises List](#exercises-list)
+- [Exercises](#exercises)
 - [How to Run the Projects](#how-to-run-the-projects)
 - [Libraries Used](#libraries-used)
 - [Notes](#notes)
@@ -24,13 +24,13 @@ This repository contains 14 hands-on projects covering microcontroller programmi
 ## 📖 Overview
 
 This repository contains all practical exercises of the Embedded & Real-Time Systems course.  
-Projects range from basic digital I/O and 7-segment displays to advanced topics such as:
+Projects range from basic digital I/O and 7-segment displays to more advanced topics such as:
 
 - Address decoding & memory mapping
-- Pipeline simulation
+- Instruction pipeline simulation
 - External interrupts
 - Keypad + LCD calculator
-- PWM generation for RGB LED
+- Hardware PWM for RGB LED
 - Graphical LCD interfacing
 - Sensor reading
 - Motor control
@@ -45,177 +45,221 @@ Python scripts (`.py`) were written and executed **directly inside Proteus 8**.
 ```text
 embedded-realtime-systems-exercises/
 ├── README.md
-├── .gitignore
-└── exercises/
-    ├── 01-address-decoding-memory-map/
-    ├── 02-pipeline-simulation/
-    ├── 03-led-chaser/
-    ├── 04-7segment-updown-counter/
-    ├── 05-7segment-two-buttons/
-    ├── 06-keypad-lcd-calculator/
-    ├── 07-external-interrupt-led-blink/
-    ├── 08-rpi-button-led-toggle/
-    ├── 09-dual-interrupt-7segment/
-    ├── 10-esp32-graphical-lcd/
-    ├── 11-7segment-counter/
-    ├── 12-humidity-sensor-lcd/
-    ├── 13-dc-motor-control-rpi/
-    └── 14-rgb-led-pwm/
+├── 01-address-decoding-memory-map/
+├── 02-pipeline-simulation/
+├── 03-led-chaser/
+├── 04-7segment-updown-counter/
+├── 05-7segment-two-buttons/
+├── 06-keypad-lcd-calculator/
+├── 07-external-interrupt-led-blink/
+├── 08-rpi-button-led-toggle/
+├── 09-dual-interrupt-7segment/
+├── 10-esp32-graphical-lcd/
+├── 11-7segment-counter/
+├── 12-humidity-sensor-lcd/
+├── 13-dc-motor-control-rpi/
+└── 14-rgb-led-pwm/
 ```
 
 Each exercise folder typically contains:
 
-- Source code (`.c` or `.py`)
-- Proteus project file (`.pdsprj`)
-- Hex file (`.hex`) for AVR projects
-- Documentation (`.pdf` / `.docx`)
+```text
+xx-exercise-name/
+├── README.md              # Detailed explanation of the exercise
+├── docs/
+│   ├── Exercise_xx.pdf    # Full report
+│   └── demo.png           # Simulation screenshot
+├── firmware/              # Source code (.c / .py) and .hex files
+└── proteus/               # Proteus project file (.pdsprj)
+```
 
 ---
 
 ## 🛠️ Tools & Prerequisites
 
-### Required Software
-
-| Tool              | Purpose                        | Download / Notes                  |
-| ----------------- | ------------------------------ | --------------------------------- |
-| **Proteus 8**     | Circuit simulation             | Main simulation environment       |
-| **CodeVisionAVR** | Writing & compiling AVR C code | Recommended for ATmega16 projects |
-| **Python 3**      | Running Python scripts         | Used inside Proteus 8             |
-| **Git**           | Version control                | Optional                          |
-
-### Recommended Knowledge
-
-- Basic C programming
-- AVR microcontroller fundamentals (ATmega16)
-- Digital electronics
-- Proteus simulation environment
+| Tool              | Purpose                              |
+|-------------------|--------------------------------------|
+| **Proteus 8**     | Circuit simulation                   |
+| **CodeVisionAVR** | Writing & compiling AVR C code       |
+| **Python 3**      | Python scripts (used inside Proteus) |
 
 ---
 
-## 📚 Exercises List
+## 📚 Exercises
 
 ### 01 – Address Decoding & Memory Map
-**Topic:** Memory space calculation and address decoder design  
-**Description:** Calculate addressable memory space with 31 address lines, place RAM at the beginning and ROM at the end of the address space, and design the chip-select logic for RAM and ROM.
+**Link:** [01-address-decoding-memory-map](./01-address-decoding-memory-map)
+
+Memory space calculation and address decoder design for RAM & ROM.
+
+![Demo](./01-address-decoding-memory-map/docs/demo.png)
+
+---
 
 ### 02 – Pipeline Simulation
-**Topic:** 3-stage pipeline simulation  
-**Description:** Simulate a 3-stage pipeline (Fetch – Decode – Execute) for 5 consecutive instructions on ATmega16 and display timing results via UART on Proteus Virtual Terminal. Calculates speedup compared to non-pipelined execution.
+**Link:** [02-pipeline-simulation](./02-pipeline-simulation)
+
+3-stage pipeline simulation (Fetch – Decode – Execute) with UART output.
+
+![Demo](./02-pipeline-simulation/docs/demo.png)
+
+---
 
 ### 03 – LED Chaser
-**Topic:** Sequential LED patterns  
-**Description:** Implement a classic LED chaser (Knight Rider style) on 8 LEDs connected to PORTA. LEDs move from PA0 → PA7 and then back.
+**Link:** [03-led-chaser](./03-led-chaser)
+
+Classic LED Chaser (Knight Rider effect) on 8 LEDs.
+
+![Demo](./03-led-chaser/docs/demo.png)
+
+---
 
 ### 04 – 7-Segment Up/Down Counter
-**Topic:** 7-segment display + single button direction control  
-**Description:** Display a cyclic counter (0–9) on a common-anode 7-segment display. A single push button changes the counting direction (up ↔ down).
+**Link:** [04-7segment-updown-counter](./04-7segment-updown-counter)
+
+Cyclic 0–9 counter with direction control using a single button.
+
+![Demo](./04-7segment-updown-counter/docs/demo.png)
+
+---
 
 ### 05 – 7-Segment with Two Buttons
-**Topic:** 7-segment counter with separate Up and Down buttons  
-**Description:** Same as exercise 04, but uses two independent buttons for increment and decrement with software debouncing.
+**Link:** [05-7segment-two-buttons](./05-7segment-two-buttons)
+
+7-Segment counter with separate Up and Down buttons.
+
+![Demo](./05-7segment-two-buttons/docs/demo.png)
+
+---
 
 ### 06 – Keypad + LCD Calculator
-**Topic:** 4×4 Matrix Keypad + 16×2 LCD Calculator  
-**Description:** A simple four-function calculator (addition, subtraction, multiplication, division) using a 4×4 keypad and character LCD. Handles division-by-zero error.
+**Link:** [06-keypad-lcd-calculator](./06-keypad-lcd-calculator)
+
+Simple four-function calculator using 4×4 keypad and 16×2 LCD.
+
+![Demo](./06-keypad-lcd-calculator/docs/demo.png)
+
+---
 
 ### 07 – External Interrupt LED Blink
-**Topic:** External Interrupt (INT0)  
-**Description:** When a falling edge is detected on INT0 (PD2), an LED on PA0 blinks 10 times.
+**Link:** [07-external-interrupt-led-blink](./07-external-interrupt-led-blink)
+
+LED blinks 10 times when INT0 is triggered.
+
+![Demo](./07-external-interrupt-led-blink/docs/demo.png)
+
+---
 
 ### 08 – Raspberry Pi Button LED Toggle
-**Topic:** GPIO control with edge detection  
-**Description:** Toggle an LED on every button press using falling-edge detection and software debouncing. Written and simulated inside Proteus 8.
+**Link:** [08-rpi-button-led-toggle](./08-rpi-button-led-toggle)
+
+Toggle LED with button press + software debouncing (Python – Proteus).
+
+![Demo](./08-rpi-button-led-toggle/docs/demo.png)
+
+---
 
 ### 09 – Dual External Interrupt + 7-Segment
-**Topic:** INT0 & INT1  
-**Description:** Two external interrupts (INT0 and INT1) each light segment ‘A’ on a 7-segment display for 500 ms.
+**Link:** [09-dual-interrupt-7segment](./09-dual-interrupt-7segment)
+
+INT0 and INT1 each light segment ‘A’ on a 7-segment display.
+
+![Demo](./09-dual-interrupt-7segment/docs/demo.png)
+
+---
 
 ### 10 – ESP32 Graphical LCD (128×64)
-**Topic:** KS0108 / AMPIRE128×64 Graphical LCD  
-**Description:** Initialize a 128×64 graphical LCD and render a stored pattern from memory using nested loops. Implemented in Python inside Proteus 8.
+**Link:** [10-esp32-graphical-lcd](./10-esp32-graphical-lcd)
+
+Graphical LCD (KS0108) rendering using nested loops (Python – Proteus).
+
+![Demo](./10-esp32-graphical-lcd/docs/demo.png)
+
+---
 
 ### 11 – 7-Segment Counter
-**Topic:** Simple 0–9 counter on 7-segment  
-**Description:** Continuously count from 0 to 9 on a 7-segment display (available in both C and Python versions).
+**Link:** [11-7segment-counter](./11-7segment-counter)
+
+Simple 0–9 counter (available in both C and Python versions).
+
+**ATmega16 version:**
+
+![Demo ATmega16](./11-7segment-counter/docs/demo-atmega16.png)
+
+**ESP32 version:**
+
+![Demo ESP32](./11-7segment-counter/docs/demo-esp32.png)
+
+---
 
 ### 12 – Humidity Sensor + LCD
-**Topic:** Analog sensor reading + LCD bar display  
-**Description:** Read humidity from an ADC pin and display both percentage and a visual progress bar on a 16×2 LCD.
+**Link:** [12-humidity-sensor-lcd](./12-humidity-sensor-lcd)
+
+Reads humidity sensor and displays percentage + progress bar on LCD.
+
+![Demo](./12-humidity-sensor-lcd/docs/demo.png)
+
+---
 
 ### 13 – DC Motor Control (Raspberry Pi)
-**Topic:** Simple on/off motor control  
-**Description:** Turn a DC motor on and off periodically using GPIO. Written and used inside Proteus 8.
+**Link:** [13-dc-motor-control-rpi](./13-dc-motor-control-rpi)
+
+Simple ON/OFF control of a DC motor using GPIO (Python – Proteus).
+
+![Demo](./13-dc-motor-control-rpi/docs/demo.png)
+
+---
 
 ### 14 – RGB LED with Hardware PWM
-**Topic:** Fast PWM generation using Timer0 & Timer1  
-**Description:** Generate three hardware PWM signals (2 µs period) to control an RGB LED and cycle through primary and mixed colors (Red, Green, Blue, Yellow, Cyan, Magenta, White, Off).
+**Link:** [14-rgb-led-pwm](./14-rgb-led-pwm)
+
+Hardware PWM generation using Timer0 & Timer1 to control an RGB LED.
+
+![Demo](./14-rgb-led-pwm/docs/demo.png)
 
 ---
 
 ## 🚀 How to Run the Projects
 
-### 1. AVR Projects (Exercises with `.c` files)
+### AVR Projects (C files)
 
 1. Open the corresponding `.pdsprj` file in **Proteus 8**.
-2. Open the `.c` file in **CodeVisionAVR**.
-3. Compile the project (this generates the `.hex` file).
-4. In Proteus, double-click the microcontroller → load the generated `.hex` file.
-5. Run the simulation (Play button).
+2. Load the `.hex` file from the `firmware/` folder into the microcontroller.
+3. Run the simulation.
 
-> **Tip:** Most projects are already provided with a ready `.hex` file.
+> Ready `.hex` files are already included in most projects.
 
-### 2. Python Projects (`.py` files)
+### Python Projects
 
-All Python scripts in this repository were written and executed **directly inside Proteus 8**.
+1. Open the corresponding `.pdsprj` file in **Proteus 8**.
+2. Run the simulation.
+3. To edit the code, open the `.py` file → save → re-run the simulation.
 
-1. Open the corresponding `.pdsprj` file in Proteus 8.
-2. The Python code is already linked/used inside the Proteus project.
-3. Simply run the simulation.
-
-If you want to edit the Python code:
-- Open the `.py` file with any text editor.
-- Make your changes.
-- Re-run the simulation in Proteus.
-
-### 3. Editing Code
-
-- **C files**: Edit in CodeVisionAVR → Compile → Reload `.hex` in Proteus.
-- **Python files**: Edit the `.py` file → Save → Run simulation again in Proteus 8.
+> All Python codes were written and tested **directly inside Proteus 8**.
 
 ---
 
 ## 📦 Libraries Used
 
 ### AVR (CodeVisionAVR)
-
-| Library    | Purpose                       |
-| ---------- | ----------------------------- |
-| `mega16.h` | ATmega16 register definitions |
-| `delay.h`  | Software delay functions      |
-| `alcd.h`   | Character LCD (16×2) driver   |
-| `stdio.h`  | UART printf support           |
-| `stdlib.h` | `ltoa()` for number-to-string |
-
-These libraries are built-in with CodeVisionAVR. No extra installation is required.
+- `mega16.h`
+- `delay.h`
+- `alcd.h`
+- `stdio.h`
+- `stdlib.h`
 
 ### Python (Proteus 8)
-
-The Python scripts use standard modules available in the Proteus Python environment:
-
 - `time`
-- `RPi.GPIO` (for Raspberry Pi related simulations)
-- `machine` (Pin, ADC) – used in MicroPython-style scripts
-
-No additional installation is needed when running inside Proteus 8.
+- `RPi.GPIO`
+- `machine` (Pin, ADC)
 
 ---
 
 ## 📝 Notes
 
-- All Proteus projects are designed for **Proteus 8**.
-- Python codes were developed and tested **inside Proteus 8**, not on real hardware (unless otherwise stated).
-- Some exercises have both C and Python versions for comparison.
-- Documentation files (`.pdf` / `.docx`) contain detailed explanations, calculations, and circuit diagrams for each exercise.
+- All projects are simulated in **Proteus 8**.
+- Each exercise has its own detailed `README.md`.
+- PDF reports contain full explanations and calculations.
 
 ---
 
@@ -228,4 +272,4 @@ GitHub: [Sobhan-SRZA](https://github.com/Sobhan-SRZA)
 
 ## 📜 License
 
-This repository is for educational purposes.
+This repository is for **educational purposes**.
